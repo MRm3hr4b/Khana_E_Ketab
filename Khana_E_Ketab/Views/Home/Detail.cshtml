@@ -1,0 +1,162 @@
+﻿@model Khana_E_Ketab.Models.Book
+
+@{
+    ViewData["Title"] = "Book Detail";
+}
+
+<style>
+
+    body {
+        background: #f4f9f6;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .detail-container {
+        display: flex;
+        justify-content: center;
+        padding: 50px;
+    }
+
+    .detail-card {
+        width: 900px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+        display: flex;
+        overflow: hidden;
+    }
+
+    .detail-left {
+        flex: 1;
+        background: #e9f7ef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+    }
+
+        .detail-left img {
+            max-height: 350px;
+            object-fit: contain;
+        }
+
+    .detail-right {
+        flex: 1;
+        padding: 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .book-title {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .book-author {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 10px;
+    }
+
+    .book-description {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .book-price {
+        font-size: 22px;
+        font-weight: 700;
+        color: #28a745;
+        margin-bottom: 20px;
+    }
+
+    .action-row {
+        display: flex;
+        gap: 12px;
+    }
+
+    .cart-btn {
+        flex: 1;
+        padding: 10px;
+        border-radius: 12px;
+        background: #23dc6c;
+        color: white;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+        .cart-btn:hover {
+            background: #1bb55a;
+        }
+
+    .back-btn {
+        flex: 1;
+        display: inline-block;
+        text-align: center;
+        padding: 10px;
+        border-radius: 12px;
+        background: #18cfb5;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.25s;
+    }
+
+        .back-btn:hover {
+            background: #149c89;
+        }
+
+</style>
+
+<div class="detail-container">
+
+    <div class="detail-card">
+
+        <div class="detail-left">
+            <img src="@Model.CoverImageUrl" />
+        </div>
+
+        <div class="detail-right">
+
+            <div class="book-title">@Model.Title</div>
+            <div class="book-author">Author: @Model.Author</div>
+
+            <div class="book-description">
+                @Model.Description
+            </div>
+
+            <div class="book-price">
+                $@Model.Price
+            </div>
+
+            <div class="action-row">
+
+                <a asp-controller="Cart"
+                   asp-action="Add"
+                   asp-route-bookId="@Model.Id"
+                   class="cart-btn"
+                   style="text-decoration:none; text-align:center;">
+                    Add To Cart
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="back-btn">
+                    Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+---
+

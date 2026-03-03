@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Khana_E_Ketab.Models.Book>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+
+    html, body {
+        background: #f4f9f6;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .book-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        padding: 40px;
+    }
+
+    .book-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        overflow: hidden;
+        transition: 0.3s;
+        text-align: center;
+    }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+        }
+
+    .book-image {
+        height: 180px;
+        background: #e9f7ef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+    }
+
+        .book-image img {
+            max-height: 160px;
+            object-fit: contain;
+        }
+
+    .book-body {
+        padding: 15px;
+    }
+
+    .book-title {
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .book-author {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 6px;
+    }
+
+    .book-price {
+        color: #28a745;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .detail-btn {
+        display: inline-block;
+        width: 100%;
+        padding: 7px;
+        border-radius: 10px;
+        background: #15b3ea;
+        color: white;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.25s;
+    }
+
+        .detail-btn:hover {
+            background: #1295c5;
+        }
+
+</style>
+
+
+<div class="book-grid">
+
+    @foreach (var book in Model)
+    {
+        <div class="book-card">
+
+            <div class="book-image">
+                <img src="@book.CoverImageUrl" />
+            </div>
+
+            <div class="book-body">
+
+                <div class="book-title">@book.Title</div>
+                <div class="book-author">@book.Author</div>
+
+                <div class="book-price">$@book.Price</div>
+
+                <a asp-controller="Home"
+                   asp-action="Detail"
+                   asp-route-id="@book.Id"
+                   class="detail-btn">
+                    Detail
+                </a>
+
+            </div>
+
+        </div>
+    }
+
+</div>

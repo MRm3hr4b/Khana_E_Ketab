@@ -1,0 +1,346 @@
+﻿@model IEnumerable<Khana_E_Ketab.Models.Book>
+
+@{
+    ViewData["Title"] = "Book Management";
+}
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        background: #b9e3c6;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .dashboard-wrapper {
+        margin: 50px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .dashboard-box {
+        display: flex;
+        gap: 25px;
+        width: 85%;
+        align-items: stretch;
+    }
+
+    .card-box {
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        display: flex;
+        flex-direction: column;
+        transition: 0.3s ease;
+        overflow: hidden;
+    }
+
+        .card-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+    .register-card {
+        width: 320px;
+    }
+
+    .table-card {
+        flex: 1;
+    }
+
+    .card-header {
+        padding-top: 12px;
+        padding-bottom: 8px;
+    }
+
+        .card-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+    .card-body {
+        padding: 0px 8px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .illustration-box {
+        height: 80px;
+        border-radius: 12px;
+        background: #e9f7ef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+        .illustration-box img {
+            max-height: 55px;
+        }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .register-card input,
+    .register-card textarea {
+        width: 100%;
+        padding: 6px 8px;
+        border-radius: 8px;
+        border: 1px solid #dcdcdc;
+        font-size: 12px;
+        height: 32px;
+    }
+
+    .register-card textarea {
+        height: 50px;
+        resize: none;
+    }
+
+        .register-card input:focus,
+        .register-card textarea:focus {
+            border-color: #28a745;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(40,167,69,0.15);
+        }
+
+    .submit-btn {
+        margin-top: 5px;
+        padding: 7px;
+        border: none;
+        border-radius: 8px;
+        background: #28a745;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+        .submit-btn:hover {
+            background: #218838;
+        }
+
+    .table-scroll {
+        flex: 1;
+        overflow-y: auto;
+        border-radius: 14px;
+        border: 1px solid #f1f1f1;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    thead {
+        background: #f4f6f8;
+        position: sticky;
+        top: 0;
+    }
+
+    th, td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #f1f1f1;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    tbody tr:hover {
+        background: #fafafa;
+    }
+
+    th:last-child,
+    td:last-child {
+        text-align: center;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+    }
+
+    .btn-publish {
+        background: #18cfb5;
+        color: white;
+        width: 70px;
+        font-weight: bold;
+    }
+
+    .btn-detail {
+        background: #15b3ea;
+        color: white;
+        width: 70px;
+        font-weight: bold;
+    }
+
+    .btn-edit {
+        background: #23dc6c;
+        color: white;
+        width: 70px;
+        font-weight: bold;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+        width: 70px;
+        font-weight: bold;
+    }
+
+    /* File Upload Styling */
+
+    /* Professional File Input Style */
+
+    /* Professional Hidden File Input */
+
+    .file-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+        .file-wrapper input[type=file] {
+            opacity: 0;
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+        }
+
+    .file-display {
+        width: 100%;
+        height: 32px;
+        border: 1px solid #dcdcdc;
+        border-radius: 8px;
+        padding: 6px 8px;
+        font-size: 12px;
+        background: white;
+        display: flex;
+        align-items: center;
+        color: #777;
+    }
+
+</style>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard-box">
+
+        <div class="card-box register-card">
+            <div class="card-header">
+                <h3>Book Registration</h3>
+            </div>
+
+            <div class="card-body">
+
+                <div class="illustration-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" />
+                </div>
+
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+                    <input name="Title" placeholder="Book Title" required />
+                    <input name="Author" placeholder="Author" />
+                    <input name="ISBN" placeholder="ISBN" />
+                    <textarea name="Description" placeholder="Description"></textarea>
+                    <input name="Price" type="number" placeholder="Price" />
+                    <input name="PublishedDate" type="date" />
+
+                    <div class="file-wrapper">
+                        <div class="file-display"><i class="bi me-2 bi-image"></i> Choose Book Cover Image</div>
+                        <input type="file" name="CoverImage" accept="image/*" />
+                    </div>
+                    <div class="file-wrapper">
+                        <div class="file-display"><i class="bi me-2 bi-journal-bookmark-fill"></i> Choose Book File</div>
+                        <input type="file" name="BookFile" accept=".pdf,.doc,.docx,.txt" />
+                    </div>
+                    <button class="submit-btn" type="submit">
+                        Register Book
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="card-box table-card">
+            <div class="card-header">
+                <h3>Books List</h3>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-scroll">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>ISBN</th>
+                                <th>Price</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Title</td>
+                                    <td>@item.Author</td>
+                                    <td>@item.ISBN</td>
+                                    <td>@item.Price</td>
+                                    <td>@item.CreatedAt.ToShortDateString()</td>
+
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a asp-controller="Book"
+                                               asp-action="Publish"
+                                               asp-route-id="@item.Id"
+                                               class="action-btn btn-publish">
+                                                Publish
+                                            </a>                                            <a asp-controller="Book" asp-action="Detail" asp-route-id="@item.Id" class="action-btn btn-detail">Detail</a>
+                                            <a asp-controller="Book" asp-action="Edit" asp-route-id="@item.Id" class="action-btn btn-edit">Edit</a>
+                                            <a asp-controller="Book" asp-action="Delete" asp-route-id="@item.Id" class="action-btn btn-delete">Delete</a>
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

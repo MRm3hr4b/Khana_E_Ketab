@@ -1,0 +1,189 @@
+﻿@model Khana_E_Ketab.Models.Book
+
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<style>
+
+    html, body {
+        background: #b9e3c6;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .edit-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    .edit-card {
+        width: 400px;
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.07);
+        padding: 18px;
+        text-align: center;
+        transition: 0.3s ease;
+    }
+
+        .edit-card:hover {
+            transform: translateY(-2px);
+        }
+
+    .edit-image-box {
+        width: 100%;
+        height: 160px;
+        border-radius: 12px;
+        background: #e9f7ef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin-bottom: 14px;
+    }
+
+        .edit-image-box img {
+            max-height: 150px;
+            object-fit: contain;
+        }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 6px 8px;
+        border-radius: 7px;
+        border: 1px solid #dcdcdc;
+        font-size: 12px;
+        margin-bottom: 6px;
+        background: #fafafa;
+        height: 30px;
+    }
+
+    textarea {
+        height: 55px;
+        resize: none;
+    }
+
+        input:focus,
+        textarea:focus {
+            border-color: #28a745;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(40,167,69,0.12);
+        }
+
+    .update-btn {
+        padding: 7px 20px;
+        border-radius: 9px;
+        border: none;
+        background: #23dc6c;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+        .update-btn:hover {
+            background: #1bb55a;
+        }
+
+    .back-btn {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 9px;
+        background: #18cfb5;
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: 0.25s;
+    }
+
+        .back-btn:hover {
+            background: #149c89;
+        }
+
+    .file-wrapper {
+        position: relative;
+        width: 100%;
+        margin-top: 4px;
+        margin-bottom: 4px;
+    }
+
+        .file-wrapper input[type=file] {
+            opacity: 0;
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+        }
+
+    .file-display {
+        width: 100%;
+        height: 30px;
+        border: 1px solid #dcdcdc;
+        border-radius: 7px;
+        padding: 5px 8px;
+        font-size: 11px;
+        background: white;
+        display: flex;
+        align-items: center;
+        color: #777;
+    }
+
+</style>
+
+
+<div class="edit-wrapper">
+
+    <div class="edit-card">
+
+        <div class="edit-image-box">
+            <img src="@Model.CoverImageUrl" />
+        </div>
+
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="Id" />
+
+            <input asp-for="Title" placeholder="Book Title" required />
+            <input asp-for="Author" placeholder="Author" />
+            <input asp-for="ISBN" placeholder="ISBN" />
+
+            <textarea asp-for="Description" placeholder="Description"></textarea>
+
+            <input asp-for="Price" type="number" placeholder="Price" />
+            <input asp-for="PublishedDate" type="date" />
+
+            <div class="file-wrapper">
+                <div class="file-display">
+                    <i class="bi bi-image me-2"></i> Change Cover Image
+                </div>
+                <input type="file" name="CoverImage" accept="image/*" />
+            </div>
+
+            <div class="file-wrapper">
+                <div class="file-display">
+                    <i class="bi bi-file-earmark me-2"></i> Change Book File
+                </div>
+                <input type="file" name="BookFile" accept=".pdf,.doc,.docx,.txt" />
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:10px;">
+
+                <button type="submit" class="update-btn" style="flex:1;">
+                    Update Book
+                </button>
+
+                <a asp-action="Index" class="back-btn" style="flex:1; text-align:center;">
+                    Back
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
